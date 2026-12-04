@@ -44,29 +44,44 @@ void drawSquare(float r, float g, float b)
     glVertex2f(1,1);
     glEnd();
 }
-void drawTriangle()
-{
-    glBegin(GL_TRIANGLES);
-    glColor3f(0.0,0.0,0.7);
-    glVertex2f(0,0.5);
-    glVertex2f(-2,1);
-    glVertex2f(2,1);
-    glEnd();
-}
+// void drawTriangle()
+// {
+//     glBegin(GL_TRIANGLES);
+//     glColor3f(0.0,0.0,0.7);
+//     glVertex2f(0,0.5);
+//     glVertex2f(-2,1);
+//     glVertex2f(2,1);
+//     glEnd();
+// }
 
-void drawCircle(float radius, int segments, float r, float g, float b)
-{
-    glBegin(GL_POLYGON);
-    glColor3f(r,g,b);
-    for(int i = 0; i < segments; i++)
-    {
-        float theta = 2.0 * PI * i / segments;
-        float x = radius * cos(theta);
-        float y = radius * sin(theta);
-        glVertex2f(x, y);
-    }
+// void drawCircle(float radius, int segments, float r, float g, float b)
+// {
+//     glBegin(GL_POLYGON);
+//     glColor3f(r,g,b);
+//     for(int i = 0; i < segments; i++)
+//     {
+//         float theta = 2.0 * PI * i / segments;
+//         float x = radius * cos(theta);
+//         float y = radius * sin(theta);
+//         glVertex2f(x, y);
+//     }
+//     glEnd();
+// }
+
+void drawVertex (){
+    
+    glBegin(GL_LINES);
+
+        glColor3f(0.0, .1, .71);
+
+        glVertex2d(0 , 10);
+        glVertex2d(0, -10);
+        glVertex2d(10 , 0);
+        glVertex2d(-10, 0);
+
     glEnd();
-}
+
+};
 
 void display()
 {
@@ -76,18 +91,11 @@ void display()
     glPushMatrix();
     glTranslatef(change,change,0);
     drawSquare(1,0,0);
+
+    glPopMatrix();
+    drawVertex();
     glPopMatrix();
 
-    glPushMatrix();
-    glBegin(GL_LINES);
-    glColor3f(1,1,0);
-    glVertex2d(-10,0);
-    glVertex2d(10,0);
-
-    glVertex2d(0,-10);
-    glVertex2d(0,10);
-    glEnd();
-    glPopMatrix();
     glutSwapBuffers();
 }
 
