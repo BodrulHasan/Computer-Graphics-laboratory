@@ -116,4 +116,3 @@ void reshape(int w, int h)
     gluOrtho2D(-10,10,-10,10);
     glMatrixMode(GL_MODELVIEW);
 }
-
