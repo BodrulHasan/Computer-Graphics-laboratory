@@ -20,7 +20,7 @@ int main(int argc, char** argv)
 
     glutInitWindowSize(500, 500);
 
-    glutCreateWindow("Rectangle");
+    glutCreateWindow("HOME");
 
     glutReshapeFunc(reshape);
 
@@ -30,6 +30,7 @@ int main(int argc, char** argv)
 
     glutMainLoop();
 
+    
     return 0;
 }
 void drawSquare( float r, float g, float b){
